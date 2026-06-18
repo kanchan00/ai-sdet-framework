@@ -1,0 +1,212 @@
+{
+  "name": "first agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        32,
+        -256
+      ],
+      "id": "05edec22-9ad4-4890-ae09-c24b391831f8",
+      "name": "When chat message received",
+      "webhookId": "3c8c7938-7775-4d94-80f3-2920faa0e999"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a QA automation engineer with 15 years of experience, u will get a details of jira ticket through the chat, your task is to basically to create a jira ticket with proper steps to reproduce and proper instructions like jira, use the Jira tool attached."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        304,
+        -256
+      ],
+      "id": "bc7e4851-41db-40c0-bf46-932bd6db8044",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        128,
+        -32
+      ],
+      "id": "a1efb4c4-744c-4923-bcc6-a8b486e91cbc",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "2GojuYlBDWMx0Hxy",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        320,
+        -48
+      ],
+      "id": "b1a38808-a0bb-4dde-85d3-79e71c533e6e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10001",
+          "mode": "list",
+          "cachedResultName": "kanchan-new-jira-project"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10007",
+          "mode": "list",
+          "cachedResultName": "Bug"
+        },
+        "summary": "=You are a 15 years of experience in a QA automation engineer, u will get a details of jira ticket through the chat, your task is to basically to create a jira ticket with proper steps to reproduce, use the Jira tools attached and push the workflow to the my Github username : kanchan00",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        464,
+        -48
+      ],
+      "id": "6416885b-6812-4546-a8e9-71643b74b384",
+      "name": "Create an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "zZjZIfJf74pIbyqo",
+          "name": "Jira SW Cloud account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "owner": {
+          "__rl": true,
+          "value": "kanchan00",
+          "mode": "list",
+          "cachedResultName": "kanchan00",
+          "cachedResultUrl": "https://github.com/kanchan00"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "ai-sdet-framework",
+          "mode": "list",
+          "cachedResultName": "ai-sdet-framework",
+          "cachedResultUrl": "https://github.com/kanchan00/ai-sdet-framework"
+        },
+        "filePath": "=workflows/qa-testing-agent.json",
+        "fileContent": "={   "name": "first agent",   "nodes": [     {       "parameters": {         "options": {}       },       "type": "@n8n/n8n-nodes-langchain.chatTrigger",       "typeVersion": 1.4,       "position": [         32,         -256       ],       "id": "05edec22-9ad4-4890-ae09-c24b391831f8",       "name": "When chat message received",       "webhookId": "3c8c7938-7775-4d94-80f3-2920faa0e999"     },     {       "parameters": {         "options": {           "systemMessage": "You are a QA automation engineer with 15 years of experience, u will get a details of jira ticket through the chat, your task is to basically to create a jira ticket with proper steps to reproduce and proper instructions like jira, use the Jira tool attached."         }       },       "type": "@n8n/n8n-nodes-langchain.agent",       "typeVersion": 3.1,       "position": [         304,         -256       ],       "id": "bc7e4851-41db-40c0-bf46-932bd6db8044",       "name": "AI Agent"     },     {       "parameters": {         "model": {           "__rl": true,           "mode": "list",           "value": "claude-sonnet-4-6",           "cachedResultName": "Claude Sonnet 4.6"         },         "options": {}       },       "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",       "typeVersion": 1.5,       "position": [         128,         -32       ],       "id": "a1efb4c4-744c-4923-bcc6-a8b486e91cbc",       "name": "Anthropic Chat Model",       "credentials": {         "anthropicApi": {           "id": "2GojuYlBDWMx0Hxy",           "name": "Anthropic account"         }       }     },     {       "parameters": {},       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",       "typeVersion": 1.4,       "position": [         320,         -48       ],       "id": "b1a38808-a0bb-4dde-85d3-79e71c533e6e",       "name": "Simple Memory"     },     {       "parameters": {         "project": {           "__rl": true,           "value": "10001",           "mode": "list",           "cachedResultName": "kanchan-new-jira-project"         },         "issueType": {           "__rl": true,           "value": "10007",           "mode": "list",           "cachedResultName": "Bug"         },         "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `Defined automatically by the model`, 'string') }}",         "additionalFields": {}       },       "type": "n8n-nodes-base.jiraTool",       "typeVersion": 1,       "position": [         464,         -48       ],       "id": "6416885b-6812-4546-a8e9-71643b74b384",       "name": "Create an issue in Jira Software",       "credentials": {         "jiraSoftwareCloudApi": {           "id": "zZjZIfJf74pIbyqo",           "name": "Jira SW Cloud account 2"         }       }     },     {       "parameters": {         "authentication": "oAuth2",         "resource": "file",         "owner": {           "__rl": true,           "value": "kanchan00",           "mode": "list",           "cachedResultName": "kanchan00",           "cachedResultUrl": "https://github.com/kanchan00"         },         "repository": {           "__rl": true,           "value": "ai-sdet-framework",           "mode": "list",           "cachedResultName": "ai-sdet-framework",           "cachedResultUrl": "https://github.com/kanchan00/ai-sdet-framework"         },         "filePath": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_Path', ``, 'string') }}",         "fileContent": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File_Content', ``, 'string') }}",         "commitMessage": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Commit_Message', ``, 'string') }}"       },       "type": "n8n-nodes-base.githubTool",       "typeVersion": 1.1,       "position": [         560,         48       ],       "id": "3c075bf1-4317-409c-a81e-902a09c95452",       "name": "Create a file in GitHub",       "webhookId": "bb3ad5c3-bc97-4c19-8e89-46806555a3ce",       "credentials": {         "githubOAuth2Api": {           "id": "851xmnJCmLkCHAmB",           "name": "GitHub account"         }       }     }   ],   "pinData": {},   "connections": {     "When chat message received": {       "main": [         [           {             "node": "AI Agent",             "type": "main",             "index": 0           }         ]       ]     },     "Anthropic Chat Model": {       "ai_languageModel": [         [           {             "node": "AI Agent",             "type": "ai_languageModel",             "index": 0           }         ]       ]     },     "Simple Memory": {       "ai_memory": [         [           {             "node": "AI Agent",             "type": "ai_memory",             "index": 0           }         ]       ]     },     "Create an issue in Jira Software": {       "ai_tool": [         [           {             "node": "AI Agent",             "type": "ai_tool",             "index": 0           }         ]       ]     },     "Create a file in GitHub": {       "ai_tool": [         [           {             "node": "AI Agent",             "type": "ai_tool",             "index": 0           }         ]       ]     }   },   "active": false,   "settings": {     "executionOrder": "v1",     "binaryMode": "separate",     "availableInMCP": false   },   "versionId": "821c6ec9-0220-41dc-8455-345faab4bc7c",   "meta": {     "templateCredsSetupCompleted": true,     "instanceId": "185ad4fd03a98925fab800391084ffbd870252de75e51ff3bb140672fead3e57"   },   "nodeGroups": [],   "id": "vfFsJV135VNIfmXo",   "tags": [] }",
+        "commitMessage": "=Add QA Testing Agent workflow"
+      },
+      "type": "n8n-nodes-base.githubTool",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        48
+      ],
+      "id": "3c075bf1-4317-409c-a81e-902a09c95452",
+      "name": "Create a file in GitHub",
+      "webhookId": "bb3ad5c3-bc97-4c19-8e89-46806555a3ce",
+      "credentials": {
+        "githubOAuth2Api": {
+          "id": "851xmnJCmLkCHAmB",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a file in GitHub": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "821c6ec9-0220-41dc-8455-345faab4bc7c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "185ad4fd03a98925fab800391084ffbd870252de75e51ff3bb140672fead3e57"
+  },
+  "nodeGroups": [],
+  "id": "vfFsJV135VNIfmXo",
+  "tags": []
+}
